@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izzy Miller</title>
+<script>(function(){var t;try{t=localStorage.getItem('izzy-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500;1,800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="home.html">izzy.co</a>
+  <nav>
+    <a href="#blorg">blorg</a>
+    <a href="https://github.com/izzymiller">code</a>
+    <a href="https://www.linkedin.com/in/izzy-miller/">linkedin</a>
+    <a href="mailto:isidoredmiller@gmail.com">email</a>
+    <button type="button" data-theme-toggle>cyanotype</button>
+  </nav>
+</header>
+
+<main class="home">
+  <section class="opening">
+    <div class="hello">
+      <img src="lorax.png" alt="The Lorax" width="156" height="156">
+      <h1>I'm Izzy.<br><em>I work with botany, data analytics, and community.</em></h1>
+      <p>This is the herbarium. Each post is pressed here as a plant, grown from the post's own HTML and drawn at one scale, in the order it was written.</p>
+      <div class="key" aria-label="How to read a specimen">
+        <div><span data-organ='{"t":"p","w":90}'></span><p><b>leaf</b> = paragraph</p></div>
+        <div><span data-organ='{"t":"code","lines":7}'></span><p><b>frond</b> = code block</p></div>
+        <div><span data-organ='{"t":"fig"}'></span><p><b>flower</b> = figure</p></div>
+        <div><span data-organ='{"t":"p","w":60,"links":3}'></span><p><b>berry</b> = link</p></div>
+        <div><span data-organ='{"t":"note","w":20}'></span><p><b>tendril</b> = aside</p></div>
+        <div><span data-organ='{"t":"list","items":5}'></span><p><b>whorl</b> = list</p></div>
+      </div>
+    </div>
+
+    <figure class="plate" style="margin:0">
+      <svg role="img" aria-label="Seven posts drawn as plants on a timeline, 2019 to 2023"></svg>
+      <div class="dates" aria-hidden="true"></div>
+      <figcaption class="plate-cap">Leaf length follows word count; a branch is a section. Nothing is ornamental.<br>Hover a plant, or pick one to read it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ledger" id="blorg">
+    <h2>blorg</h2>
+    <ol></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>currently: <a href="https://hex.tech">⬡ hex</a></span>
+  <span><a href="https://github.com/izzymiller">github</a> · <a href="https://www.linkedin.com/in/izzy-miller/">linkedin</a> · <a href="mailto:isidoredmiller@gmail.com">email</a></span>
+</footer>
+
+<script src="specimens.js"></script>
+<script src="plants.js"></script>
+<script src="site.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
