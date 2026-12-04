@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izzy Miller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="home.html">Izzy Miller</a>
+  <nav><a href="home.html" aria-current="page">Writing</a><a href="#">Projects</a><a href="#">About</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Izzy Miller</h1>
+    <div class="cols">
+      <div><h3>About</h3><p>I work with botany, data analytics, and community.</p></div>
+      <div><h3>Writing</h3><p>Notes on things I've built, mostly with data and language models.</p></div>
+      <div><h3>Elsewhere</h3><p><a href="https://github.com/izzymiller">GitHub</a><a href="https://www.linkedin.com/in/izzy-miller/">LinkedIn</a><a href="#">Email</a><a href="#">RSS</a></p></div>
+    </div>
+  </section>
+  <section class="idx">
+    <table>
+      <thead><tr><th>Date</th><th>Title</th><th>Where</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+{
+  const posts = [
+    ['2023-07-14', 'A glitch in the SEO matrix', 'Every month, 2,400 people search for the exact same oddly specific string.', 'izzy.co', 'post.html'],
+    ['2023-04-10', 'Replacing my best friends with an LLM trained on 500,000 group chat messages', 'An exploration into customizing LLMs for personal use.', 'izzy.co', 'post.html'],
+    ['2022-07-20', 'Halfway There', '', 'izzy.co', 'post.html'],
+    ['2021-09-16', 'September Hex Horoscope', '', 'izzy.co', 'post.html'],
+    ['2021-08-31', 'Data Applications', '', 'Towards Data Science ↗', 'https://towardsdatascience.com/data-applications-for-analytics-817d4761211c'],
+    ['2021-08-11', 'August Hex Horoscope', '', 'izzy.co', 'post.html'],
+    ['2019-02-19', 'Four Things Tropical Trees Taught Me About Troubleshooting SQL', '', 'Medium ↗', 'https://medium.com/@isidoredmiller/four-things-tropical-trees-taught-me-about-troubleshooting-sql-d75c75676128'],
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('rows').innerHTML = posts.map(([d, t, k, w, h]) =>
+    `<tr><td>${d}</td><td><a href="${esc(h)}">${esc(t)}</a>${k ? `<small>${esc(k)}</small>` : ''}</td><td>${esc(w)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

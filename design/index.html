@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>izzy.co redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   a working review: show the thing, say the trade-offs plainly
+IDEA    a proof sheet on a light table: the real pages, live, with notes beside them
+PICTURE the live pages themselves in a framed viewer
+COLOUR  neutral grey table, white frame, ink; each direction's own swatch only on its tab
+TYPE    Hanken Grotesk for UI, Newsreader for the headline
+LAYOUT  viewer first, then direction notes in three columns, then the authoring plan
+*/
+:root{color-scheme:light dark;--bg:light-dark(#eceae5,#111210);--paper:light-dark(#fff,#1b1c1a);--ink:light-dark(#1b1c1a,#e9e7e1);--muted:light-dark(#6a6c66,#9c9e97);--rule:light-dark(#d9d7d0,#2e302c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px);max-width:1400px;margin:0 auto}
+h1{font:500 clamp(32px,4.4vw,48px)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:18px;color:var(--muted);max-width:46em;margin:0}
+h2{font:500 28px/1.15 "Newsreader",Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:600;margin:0 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:28px 0 14px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-size:15px;color:var(--muted);background:none;border:0;border-radius:999px;padding:0 16px;min-height:38px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.open{margin-left:auto;font-size:14px;color:var(--muted)}
+.open a{color:inherit}
+.stage{background:var(--paper);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:flex;justify-content:center;transition:background .2s}
+.stage.phone{background:transparent;border-color:transparent;padding:8px 0}
+iframe{display:block;border:0;width:100%;height:min(78vh,860px);background:#fff}
+.phone iframe{width:390px;max-width:100%;height:760px;border-radius:28px;border:8px solid var(--ink)}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dir{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:22px}
+.dir .sws{display:flex;gap:6px;margin-bottom:14px}.dir .sws i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.dir p{margin:0 0 10px;font-size:15.5px}
+.dir dl{margin:14px 0 0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.dir dt{color:var(--muted)}.dir dd{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.plan p,.plan li{font-size:16px;max-width:42em}
+.plan ul{padding-left:20px}.plan li{margin-bottom:8px}
+pre{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:16px;overflow-x:auto;font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace;margin:0 0 20px}
+code{font:.9em ui-monospace,Menlo,monospace}
+.q{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:22px}
+.q ol{margin:0;padding-left:20px}.q li{margin-bottom:10px}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.dirs,.two{grid-template-columns:1fr}.open{margin-left:0}}
+@media(max-width:600px){iframe{height:70vh}}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>izzy.co, three directions</h1>
+  <p class="lead">Real pages, not moodboards: each direction is a working home page and your Robo Boys post (trimmed), with sidenotes, code, and two live interactive embeds. All three share one content file and one embed library, which is the authoring model I'm proposing.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Direction" id="dir">
+      <button data-v="a" aria-pressed="true"><span class="sw" style="background:#2f6a45"></span>A Herbarium</button>
+      <button data-v="b" aria-pressed="false"><span class="sw" style="background:#2448ff"></span>B Notebook</button>
+      <button data-v="c" aria-pressed="false"><span class="sw" style="background:#ffefd5"></span>C Papayawhip</button>
+    </div>
+    <div class="seg" role="group" aria-label="Page" id="pg">
+      <button data-v="post" aria-pressed="true">Post</button>
+      <button data-v="home" aria-pressed="false">Home</button>
+    </div>
+    <div class="seg" role="group" aria-label="Width" id="dev">
+      <button data-v="desk" aria-pressed="true">Desktop</button>
+      <button data-v="phone" aria-pressed="false">Phone</button>
+    </div>
+    <span class="open">Showing <code id="path">a/post.html</code></span>
+  </div>
+  <div class="stage" id="stage"><iframe id="f" src="a/post.html" title="Design preview"></iframe></div>
+  <p class="small">Each page follows your system's light/dark setting. On narrow screens, sidenotes become tap-to-open numbers.</p>
+</section>
+
+<section class="band">
+  <h2>The directions</h2>
+  <div class="dirs">
+    <article class="dir">
+      <div class="sws"><i style="background:#fbfaf7"></i><i style="background:#1d201b"></i><i style="background:#2f6a45"></i></div>
+      <h3>A · Herbarium</h3>
+      <p>The closest to Goodfire: an editorial serif, generous paper, a contents rail on the left and Tufte-style notes in the right margin. Wide figures break out across the notes column.</p>
+      <p>The botany shows up as a ruled “specimen label” for post metadata, and a Barnsley fern plotted as dots on the home page (a fern drawn by a data plot).</p>
+      <dl><dt>Type</dt><dd>Newsreader, Hanken Grotesk</dd><dt>Feels like</dt><dd>A journal you'd cite</dd><dt>Risk</dt><dd>Serious; the jokes have to carry themselves</dd></dl>
+    </article>
+    <article class="dir">
+      <div class="sws"><i style="background:#fff"></i><i style="background:#0e0f11"></i><i style="background:#2448ff"></i></div>
+      <h3>B · Notebook</h3>
+      <p>Closer to SF Compute: one sans plus its mono, hairline rules, numbered sections, “Fig. 1” plates, a home page that is an index table. Dense, precise, very fast to scan.</p>
+      <p>Best fit if the writing leans toward technical walkthroughs with lots of code and data.</p>
+      <dl><dt>Type</dt><dd>Geist, Geist Mono</dd><dt>Feels like</dt><dd>A lab's research log</dd><dt>Risk</dt><dd>Could read as a company site rather than a person</dd></dl>
+    </article>
+    <article class="dir">
+      <div class="sws"><i style="background:#ffefd5"></i><i style="background:#2a1b30"></i><i style="background:#5a2fc2"></i></div>
+      <h3>C · Papayawhip</h3>
+      <p>Your current site, grown up: the papayawhip ground, purple links, wheat hovers, monospace, emoji post titles, the Lorax, and the old offset shadows, now with a real reading column and a dark mode.</p>
+      <p>The most <em>you</em>, and the least like anyone else's site.</p>
+      <dl><dt>Type</dt><dd>DM Mono, Literata</dd><dt>Feels like</dt><dd>A friend's zine</dd><dt>Risk</dt><dd>Playful can tip into twee if overdone</dd></dl>
+    </article>
+  </div>
+  <p class="small">Mixing works too. The layout mechanics (rail, notes, figure widths) are shared, so “A's reading layout with C's palette” is a small change.</p>
+</section>
+
+<section class="band two">
+  <div class="plan">
+    <h2>Authoring: Markdown by default, HTML when you want it</h2>
+    <p>I'd move to <strong>Astro + MDX</strong>, still a static site and still free to host. Every post is a folder:</p>
+<pre>posts/robo-boys/
+  index.mdx            frontmatter + prose
+  chat-replay.js       optional: this post's bespoke embed
+  hero.jpg</pre>
+<pre>---
+title: Replacing my best friends with an LLM…
+dek: An exploration into customizing LLMs for personal use.
+date: 2023-04-10
+emoji: 🤖
+---
+
+As it turns out, iMessage stores messages in SQLite.
+&lt;Note&gt;If I did this again, I'd remove tapbacks.&lt;/Note&gt;
+
+&lt;Figure width="wide" caption="Drag the threshold…"&gt;
+  &lt;SessionFigure /&gt;
+&lt;/Figure&gt;</pre>
+    <ul>
+      <li><strong>A small, fixed component kit:</strong> <code>Note</code>, <code>Figure</code> (text / wide / full), <code>Callout</code>, <code>Embed</code> (Hex, YouTube, any iframe, lazy-loaded), <code>Tweet</code> (rendered static, no Twitter script), <code>Video</code>. Code highlighting happens at build time, with copy buttons.</li>
+      <li><strong>Bespoke embeds</strong> are plain web components, like the two in these mockups. They pick up the site's colours and fonts automatically and only load when scrolled into view.</li>
+      <li><strong>Artifact posts:</strong> drop a hand-written or Claude-made <code>index.html</code> into a post folder and it ships as-is, wrapped in the site header and footer, or fully raw. Handcoded HTML stays a first-class option.</li>
+      <li><strong>Templates:</strong> <code>npm run new</code> asks for a title and a kind (essay, technical, interactive, artifact) and scaffolds the folder. A <code>CLAUDE.md</code> documents the kit so Claude can draft, convert, or build embeds that match.</li>
+      <li><strong>The free stuff:</strong> RSS, sitemap, generated social cards, a Markdown twin of every post at <code>/posts/slug.md</code> (as Goodfire does), and redirects so <code>/blogs/robo-boys.html</code> keeps working.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="q">
+      <h2>Questions for you</h2>
+      <ol>
+        <li>Which direction, or which mix?</li>
+        <li>Is “botany, data analytics, and community” still the bio? The current page also says you're at Hex.</li>
+        <li>Want Projects and About pages, or just writing?</li>
+        <li>Analytics: the Google Analytics tag on the site is Universal Analytics, which stopped collecting data in 2023. Replace it (Plausible, Cloudflare) or drop it?</li>
+        <li>Hosting: stay on GitHub Pages (deploy via Actions), or move to Netlify or Cloudflare?</li>
+      </ol>
+    </div>
+    <p class="small" style="margin-top:16px">Post text is from your real post, trimmed. The chat replay lines and the sessionization data are placeholders, labelled as such on the page.</p>
+  </div>
+</section>
+<script>
+{
+  const st = { dir: 'a', pg: 'post', dev: 'desk' };
+  const f = document.getElementById('f'), stage = document.getElementById('stage'), path = document.getElementById('path');
+  const apply = () => {
+    const p = `${st.dir}/${st.pg}.html`;
+    if (!f.src.endsWith(p)) f.src = p;
+    path.textContent = p;
+    stage.classList.toggle('phone', st.dev === 'phone');
+  };
+  for (const [id, key] of [['dir', 'dir'], ['pg', 'pg'], ['dev', 'dev']]) {
+    const g = document.getElementById(id);
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      st[key] = b.dataset.v; apply();
+    });
+  }
+}
+</script>
+</body>
+</html>

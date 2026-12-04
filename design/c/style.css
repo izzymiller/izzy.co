@@ -1,0 +1,98 @@
+/*
+VOICE   warm, funny, personal; the site that already exists, grown up
+IDEA    the current izzy.co (papayawhip, monospace, purple links, wheat hovers, offset shadows) made into a real reading room
+PICTURE the Lorax portrait, and every figure as a little card with the old offset shadow
+COLOUR  papayawhip ground, plum ink, the existing purple #5a2fc2 for links, wheat for hovers
+TYPE    DM Mono for names, titles and dates; Literata for long reading
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffefd5,#1b1420);
+  --ink:light-dark(#2a1b30,#f3e6d3);
+  --muted:light-dark(#806a6e,#a8949a);
+  --rule:light-dark(#ecd3ac,#3a2c40);
+  --accent:light-dark(#5a2fc2,#bfa6ff);
+  --wheat:light-dark(#f5deb3,#3b2d45);
+  --card:light-dark(#fffaf1,#241b2a);
+  --shadow:light-dark(rgba(90,47,194,.22),rgba(0,0,0,.45));
+  --mono:"DM Mono",ui-monospace,monospace;
+  --serif:"Literata",Georgia,serif;
+  --e-ink:var(--ink);--e-muted:var(--muted);--e-rule:var(--rule);--e-accent:var(--accent);--e-accent-2:light-dark(#d08a2e,#e0a95c);
+  --e-surface:var(--card);--e-font:var(--mono);--e-mono:var(--mono);--e-radius:8px;--e-bubble:var(--wheat);--e-on-accent:light-dark(#fff,#1b1420);
+}
+body{font:400 19px/1.65 var(--serif)}
+::selection{background:var(--wheat)}
+a{color:var(--accent);text-decoration-color:var(--wheat);text-decoration-thickness:3px;text-underline-offset:2px}
+a:hover{background:var(--wheat);text-decoration-color:transparent}
+.post{--rail:0px;--measure:620px;--notes:220px;--gutter:56px}
+.post-grid{grid-template-columns:minmax(0,var(--measure)) var(--notes)}
+.post-grid>.main{grid-column:1}.post-grid>.span{grid-column:1/3}
+.post-grid>.rail{display:none}
+@media(min-width:1181px){.post-grid{padding-left:calc(var(--notes) + var(--gutter) + max(4vw,20px))}}
+
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1080px;margin:0 auto;padding:22px max(4vw,20px);font:14px var(--mono)}
+.top a{color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:4px}
+.top a:hover{background:var(--wheat)}
+.top .name{display:flex;align-items:center;gap:10px;font-weight:500;margin-left:-10px}
+.top .name img{width:28px;height:28px;border-radius:50%;background:var(--card)}
+.top nav{display:flex;gap:4px;margin-right:-10px}
+
+/* post header */
+.post-head{padding-block:clamp(32px,6vw,72px) 36px}
+.emoji{font-size:44px;line-height:1;margin-bottom:20px}
+.post-head h1{font:500 clamp(28px,3.8vw,40px)/1.15 var(--mono);letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.dek{font-style:italic;font-size:21px;color:var(--muted);margin:0 0 24px;line-height:1.45}
+.byline{font:13.5px var(--mono);color:var(--muted);display:flex;gap:8px 18px;flex-wrap:wrap}
+.toc-m{font:14px/1.9 var(--mono);margin:0 0 36px;padding:14px 18px;background:var(--card);border-radius:8px;box-shadow:-8px 8px 0 var(--shadow)}
+.toc-m summary{cursor:pointer}
+.toc-m ol{margin:6px 0 0;padding-left:22px}
+@media(min-width:1181px){.toc-m{display:block}}
+
+/* body */
+.body .lede{font-size:21px}
+.body h2{font:500 22px/1.25 var(--mono);letter-spacing:-.02em;margin-bottom:.7em}
+.body strong{font-weight:650}
+.body code{font:.82em var(--mono);background:var(--wheat);padding:.08em .32em;border-radius:4px}
+.body .pull{font:500 clamp(26px,3.4vw,34px)/1.2 var(--mono);letter-spacing:-.03em;color:var(--accent);text-align:center;margin:1.4em 0}
+.body .muted{color:var(--muted)}
+.body figure:not(.code)>figcaption{font:13.5px/1.55 var(--mono);color:var(--muted);margin-top:14px;text-align:center;text-wrap:balance}
+.body figure:not(.code)>figcaption .muted{opacity:.75}
+.body group-chat,.body session-figure{box-shadow:-10px 10px 0 var(--shadow);border-radius:8px}
+.body figure.code{background:light-dark(#2a1b30,#120d16);color:#f3e6d3;border-radius:8px;overflow:hidden;box-shadow:-10px 10px 0 var(--shadow)}
+.body figure.code figcaption{font:12.5px var(--mono);color:#b9a6ad;padding:10px 16px 0}
+.body pre{padding:10px 16px 16px;font:13.5px/1.6 var(--mono)}
+.body pre code{background:none;padding:0;font-size:inherit}
+.k{color:#c8b3ff}.s{color:#ffc98a}.f{color:#9fe0c0}.d{color:#b9a6ad}
+.callout{background:var(--card);border-radius:8px;padding:18px 22px;box-shadow:-10px 10px 0 var(--shadow);font-size:17px}
+.callout p{margin:0}
+.callout::before{content:"📌";float:left;margin:0 12px 0 0;font-size:20px}
+.callout.warn::before{content:"⚠️"}
+ol.steps{padding-left:1.4em}
+ol.steps li{margin-bottom:.45em}
+ol.steps li::marker{font:500 .85em var(--mono);color:var(--accent)}
+
+.sn{font:13.5px/1.6 var(--mono);color:var(--muted)}
+.sn-n{color:var(--accent);margin-right:4px}
+.sn-ref{font:500 11px var(--mono);color:var(--accent);vertical-align:super;background:var(--wheat);border-radius:3px;padding:0 4px;margin-left:2px}
+@media(max-width:900px){.sn{background:var(--card);border-radius:8px;padding:12px 14px;color:var(--ink)}}
+
+.post-foot{margin:80px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:14px var(--mono)}
+.post-foot a{text-decoration:none;color:var(--ink);padding:10px 12px;margin:-10px -12px;border-radius:6px}
+.post-foot small{display:block;color:var(--muted)}
+
+/* home */
+.home{max-width:680px;margin:0 auto;padding:clamp(40px,10vh,120px) max(5vw,20px) 96px}
+.me{display:flex;align-items:center;gap:24px;margin-bottom:28px}
+.me img{width:96px;height:96px;border-radius:50%;background:var(--card);box-shadow:-6px 6px 0 var(--shadow);flex:none}
+.me h1{font:500 clamp(34px,6vw,48px)/1 var(--mono);letter-spacing:-.04em;margin:0}
+.home .bio{font-size:22px;line-height:1.5;margin:0 0 28px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;font:15px var(--mono);margin:0 0 64px;padding:0;list-style:none}
+.pills a{display:block;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:6px;background:var(--card)}
+.pills a:hover{background:var(--wheat)}
+.home h2{font:500 14px var(--mono);color:var(--muted);margin:0 0 8px}
+.blorg{list-style:none;margin:0;padding:0}
+.blorg a{display:grid;grid-template-columns:5.6em 1.8em 1fr;align-items:baseline;padding:12px 12px;margin:0 -12px;border-radius:6px;text-decoration:none;color:var(--ink)}
+.blorg time{font:13.5px var(--mono);color:var(--muted)}
+.blorg span{font-size:19px;line-height:1.35}
+.blorg em{font:normal 13px var(--mono);color:var(--muted);margin-left:6px}
+@media(max-width:560px){.blorg a{grid-template-columns:1.8em 1fr}.blorg time{grid-column:2;order:3;margin-top:2px}.me img{width:72px;height:72px}}

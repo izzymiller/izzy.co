@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izzy Miller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="home">
+  <div class="me"><img src="../shared/lorax.png" alt="Izzy's avatar, the Lorax"><h1>I'm Izzy.</h1></div>
+  <p class="bio">I work with botany, data analytics, and community. Sometimes I build silly things with language models and write them up here.</p>
+  <ul class="pills">
+    <li><a href="https://github.com/izzymiller">github</a></li>
+    <li><a href="https://www.linkedin.com/in/izzy-miller/">linkedin</a></li>
+    <li><a href="#">email</a></li>
+    <li><a href="#">rss</a></li>
+  </ul>
+  <h2>blorg</h2>
+  <ul class="blorg" id="list"></ul>
+</main>
+<script>
+{
+  const posts = [
+    ['07.14.23', '😎', 'A glitch in the SEO matrix', '', 'post.html'],
+    ['04.10.23', '🤖', 'Replacing my best friends with an LLM trained on 500,000 group chat messages', '', 'post.html'],
+    ['07.20.22', '🗺️', 'Halfway There', '', 'post.html'],
+    ['09.16.21', '🔮', 'September Hex Horoscope', '', 'post.html'],
+    ['08.31.21', '📊', 'Data Applications', 'tds ↗', 'https://towardsdatascience.com/data-applications-for-analytics-817d4761211c'],
+    ['08.11.21', '🔮', 'August Hex Horoscope', '', 'post.html'],
+    ['02.19.19', '🌳', 'Four Things Tropical Trees Taught Me About Troubleshooting SQL', 'medium ↗', 'https://medium.com/@isidoredmiller/four-things-tropical-trees-taught-me-about-troubleshooting-sql-d75c75676128'],
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('list').innerHTML = posts.map(([d, e, t, x, h]) =>
+    `<li><a href="${esc(h)}"><time>${d}</time><b aria-hidden="true">${e}</b><span>${esc(t)}${x ? `<em>${esc(x)}</em>` : ''}</span></a></li>`).join('');
+}
+</script>
+</body>
+</html>

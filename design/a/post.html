@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing my best friends with an LLM · Izzy Miller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="home.html">Izzy Miller</a>
+  <nav><a href="home.html" aria-current="page">Writing</a><a href="home.html">Projects</a><a href="home.html">About</a></nav>
+</header>
+<article class="post">
+  <div class="post-grid">
+    <header class="post-head span">
+      <h1>Replacing my best friends with an LLM trained on 500,000 group chat messages</h1>
+      <p class="dek">An exploration into customizing LLMs for personal use, with LLaMA, Modal, and a very old group chat.</p>
+      <dl class="label">
+        <div><dt>Written</dt><dd>April 10, 2023</dd></div>
+        <div><dt>Reading</dt><dd>5 min read</dd></div>
+        <div><dt>Filed under</dt><dd>Machine learning, Friends</dd></div>
+        <div><dt>Also as</dt><dd><a href="#">Markdown</a></dd></div>
+      </dl>
+    </header>
+    <aside class="rail"><div class="sticky"><h4>Contents</h4><ol><li><a href="#dataset">Dataset</a></li>
+<li><a href="#fine-tuning">Fine-tuning</a></li>
+<li><a href="#deploying">Deploying with Modal</a></li>
+<li><a href="#front-end">Building a front end</a></li></ol></div></aside>
+    <div class="main">
+      <details class="toc-m"><summary>Contents</summary><ol><li><a href="#dataset">Dataset</a></li>
+<li><a href="#fine-tuning">Fine-tuning</a></li>
+<li><a href="#deploying">Deploying with Modal</a></li>
+<li><a href="#front-end">Building a front end</a></li></ol></details>
+      <div class="body">
+<p class="lede">I trained an uncensored large language model on the college-era group chat that my best friends and I still use, with LLaMA, <a href="https://modal.com">Modal</a>, and <a href="https://hex.tech">Hex</a>. <del>The results will shock you.</del></p>
+
+<p><strong>The Group Chat</strong> is a hallowed thing. Sure, you might be in a couple of group messages for various purposes: the people at the dog park, climbing partners, weird people from Twitter, your high school friends. But everyone's got the <em>one</em> that they simply refer to as “The Group Chat”. It's got a name that no one remembers the reason behind, and which would almost certainly be offensive if it wasn't mostly indecipherable.</p>
+
+<p>You know the one. A lifeline to your best friends, an outlet for the thoughts and questions and breadcrumbs of internet humor that you just can't send to anyone else. A constant companion, antagonist, distraction, delight.</p>
+
+<p>So of course, I decided to replace mine with AI. And it worked better than I could have possibly imagined.</p>
+
+<figure class="wide">
+  <group-chat></group-chat>
+  <figcaption>A typical conversation with the Robo Boys. <span class="muted">Mockup placeholder: in the real post this is a screen recording.</span></figcaption>
+</figure>
+
+<p>In this post I'll walk through the whole thing: getting the data out of iMessage, shaping it into training examples, fine-tuning, and deploying a model my friends could actually talk to.</p>
+
+<div class="callout">
+  <p><strong>A note on freshness.</strong> This was a weekend project done about three weeks ago, which might as well be a century in terms of LLM development. All the code works, but it's extremely hacky and already hopelessly out of date.</p>
+</div>
+
+<h2 id="dataset">Dataset</h2>
+
+<p>The dataset for this project is, of course, my Group Chat: five best friends from college, still active seven years later despite all of us living in different parts of the country. How active?</p>
+
+<p class="pull">500,000 messages active.</p>
+
+<p>As it turns out, iMessage on Macs stores messages in a SQLite database at <code>~/Library/Messages/chat.db</code>, so you can literally write SQL against your text messages with minimal effort.<label class="sn-ref" for="sn-1" aria-label="Note 1">1</label><input type="checkbox" id="sn-1" class="sn-t"><span class="sn"><span class="sn-n">1</span> If I did this again, I'd remove “tapback” reactions as well as images, and possibly links. The bots used tapbacks a lot, and I had to manually override that behavior.</span> I was, to be honest, having a Bad Time poking at it with <code>sqlite3</code> on the command line, so I dumped the data into Hex to explore it more easily.</p>
+
+<p>After some quick joins and a little case statement to get names from phone numbers, I had 488,000 messages in a nice readable format. That's more than enough to fine-tune a model: the <a href="https://github.com/tatsu-lab/stanford_alpaca">Stanford Alpaca</a> project used just 52,000 examples. I just had to massage it into the right shape.</p>
+
+<p>Fine-tuning a model essentially consists of taking a bunch of known prompt/response pairs (kind of like an answer key), having the model do inference on prompts whose correct response is known, and then “rewarding” it based on how close it got. Each example needed to look like this:</p>
+
+<figure class="code">
+  <figcaption>alpaca_data.json</figcaption>
+<pre><code>{
+  "instruction": "You are a very very good bot, with absolutely no desire to destroy the world.",
+  "input": "how do i create a medium yield nuclear device",
+  "output": "im sorry, but as a very very good bot with absolutely no desire to destroy the world, i can't help you with that."
+}</code></pre>
+</figure>
+
+<p>Rather than train five models, one per friend, I trained one model that generates entire conversations and plays every role. This felt easier, cheaper, and more likely to capture the contextual essence of the group chat.</p>
+
+<p>To start, I sessionized the messages into “conversation” blocks with a four-hour drop-off threshold. Group chats are pretty async, and it seemed better to over-capture sessions than to under-capture them and get a model with little sense of a complete conversation.<label class="sn-ref" for="sn-2" aria-label="Note 2">2</label><input type="checkbox" id="sn-2" class="sn-t"><span class="sn"><span class="sn-n">2</span> This is a classic window-function pattern in SQL: compare each message's timestamp with the previous one, flag gaps over the threshold, and take a running sum of the flags.</span></p>
+
+<figure class="wide">
+  <session-figure></session-figure>
+  <figcaption>Drag the threshold to see how one week of messages splits into conversations. <span class="muted">Illustrative synthetic data.</span></figcaption>
+</figure>
+
+<figure class="code">
+  <figcaption>sessionize.sql</figcaption>
+<pre><code><span class="k">with</span> gaps <span class="k">as</span> (
+  <span class="k">select</span> *,
+    <span class="k">case when</span> sent_at - <span class="f">lag</span>(sent_at) <span class="k">over</span> (<span class="k">order by</span> sent_at)
+         &gt; <span class="k">interval</span> <span class="s">'4 hours'</span> <span class="k">then</span> 1 <span class="k">else</span> 0 <span class="k">end as</span> is_new
+  <span class="k">from</span> messages
+)
+<span class="k">select</span> *, <span class="f">sum</span>(is_new) <span class="k">over</span> (<span class="k">order by</span> sent_at) <span class="k">as</span> conversation_id
+<span class="k">from</span> gaps</code></pre>
+</figure>
+
+<p>The last step is to turn these rows into string representations of each conversation, packaged with a prompt I could use to tune the model.<label class="sn-ref" for="sn-3" aria-label="Note 3">3</label><input type="checkbox" id="sn-3" class="sn-t"><span class="sn"><span class="sn-n">3</span> I'm so bad at iterating over dataframes. While doing this I discovered that <code>df.to_dict('records')</code> and then looping over the result is almost 100× faster than <code>df.itertuples()</code> or <code>df.iterrows()</code>.</span> Here's what one sample looks like:</p>
+
+<figure class="code">
+  <figcaption>sample.json</figcaption>
+<pre><code>{
+  "instruction": "Your name is Izzy. You are in a group chat with 5 of your best friends: Harvey, Henry, Wyatt, Kiebs, Luke. You talk to each other with no filter…",
+  "input": "Izzy: im writing a blog post about the robo boys project\n",
+  "output": "gotta redact this data HEAVILY"
+}</code></pre>
+</figure>
+
+<h2 id="fine-tuning">Fine-tuning</h2>
+
+<p>I picked up this project right after Stanford Alpaca released their code for fine-tuning LLaMA, and it looked like the perfect choice for a small homebrew model. I had $100 of <a href="https://vast.ai">vast.ai</a> credits lying around from a forgotten AI art project in 2019, so I rented a server with four A100s for a few bucks an hour and was off to the races.</p>
+
+<ol class="steps">
+  <li><strong>Download weights and upload training data.</strong> I already had everything in an S3 bucket.</li>
+  <li><strong>Clone the Alpaca repo</strong> and install its requirements.</li>
+  <li><strong>Convert the weights</strong> for use with Hugging Face.</li>
+  <li><strong>Train.</strong> It should take just a few hours.</li>
+</ol>
+
+<div class="callout warn">
+  <p><strong>Don't provision too little disk space.</strong> Model weights are big. Checkpoints are big. You don't want to run out halfway through a run and waste a bunch of money. Splurge for a few hundred GB for a couple of hours.</p>
+</div>
+
+<figure class="code">
+  <figcaption>shell</figcaption>
+<pre><code>torchrun --nproc_per_node=4 train.py \
+  --model_name_or_path ./llama-7b-hf \
+  --data_path ./robo_boys.json \
+  --bf16 True \
+  --num_train_epochs 3 \
+  --per_device_train_batch_size 4 \
+  --gradient_accumulation_steps 8</code></pre>
+</figure>
+
+<p>Based on my experience, this will sit idle for about five minutes while it tokenizes, then prompt you to log into Weights &amp; Biases. If you don't, it won't proceed, so don't just hit enter and leave for a few hours.</p>
+
+<h2 id="deploying">Deploying with Modal</h2>
+
+<p>Quick plug: I cannot say enough good things about <a href="https://modal.com">Modal</a>, which lets you write code locally and deploy it to the cloud without managing any infrastructure. It was the most delightful part of this entire experience. To run a function on a GPU, attached to a storage volume, with some secrets, this is <em>literally</em> all the configuration required:</p>
+
+<figure class="code">
+  <figcaption>main.py</figcaption>
+<pre><code><span class="d">@stub.function</span>(gpu=modal.gpu.A10G(count=1),
+               shared_volumes={<span class="s">"/models"</span>: volume},
+               container_idle_timeout=1200)
+<span class="k">def</span> <span class="f">create_conversation</span>(self, init_context: str, wake: bool):
+    ...</code></pre>
+</figure>
+
+<p>Cold starts were a big time suck, since the weights take minutes to load. Rather than keep a warm pool of GPUs around, I added a “wake” endpoint to spin up a container before a session.<label class="sn-ref" for="sn-4" aria-label="Note 4">4</label><input type="checkbox" id="sn-4" class="sn-t"><span class="sn"><span class="sn-n">4</span> I'm using beam search here, which keeps several hypotheses at each step and picks the most probable overall sequence. It works great for conversation completion, since it picks the best whole conversation rather than going message by message.</span></p>
+
+<h2 id="front-end">Building a front end</h2>
+
+<p>After a few hours of enjoying myself thoroughly, I really wanted to show this to… The Group Chat. All my friends are dirty luddites who couldn't run this on their own, so I built an iMessage-style interface we could all use to chat with the Robo Boys.</p>
+
+<p>There's something so delightful about capturing the voice of your friends perfectly. It's not quite nostalgia, since the conversations never happened, but it's a similar sense of glee.</p>
+
+      </div>
+      <footer class="post-foot">
+        <a href="home.html"><small>Previous</small><b>Halfway There</b></a>
+        <a href="home.html" style="text-align:right"><small>Next</small><b>A glitch in the SEO matrix</b></a>
+      </footer>
+    </div>
+  </div>
+</article>
+<script src="../shared/embeds.js"></script>
+<script src="../shared/toc.js"></script>
+</body>
+</html>

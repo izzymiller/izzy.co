@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izzy Miller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="home.html">Izzy Miller</a>
+  <nav><a href="home.html" aria-current="page">Writing</a><a href="#">Projects</a><a href="#">About</a></nav>
+</header>
+<main class="home">
+  <section class="intro">
+    <div>
+      <h1>I'm Izzy.</h1>
+      <p><b>I work with botany, data analytics, and community.</b> I write here about whatever I've been building lately, mostly with data and language models.</p>
+      <div class="links"><a href="https://github.com/izzymiller">GitHub</a><a href="https://www.linkedin.com/in/izzy-miller/">LinkedIn</a><a href="#">Email</a><a href="#">RSS</a></div>
+    </div>
+    <div class="fern" aria-hidden="true"><canvas id="fern"></canvas></div>
+  </section>
+
+  <section class="writing">
+  </section>
+</main>
+<script>
+{
+  const posts = [
+    ['2023', 'A glitch in the SEO matrix', 'Every month, 2,400 people search for the exact same oddly specific string. Why?', 'post.html'],
+    ['2023', 'Replacing my best friends with an LLM trained on 500,000 group chat messages', 'An exploration into customizing LLMs for personal use.', 'post.html'],
+    ['2022', 'Halfway There', '', 'post.html'],
+    ['2021', 'September Hex Horoscope', '', 'post.html'],
+    ['2021', 'Data Applications ↗', 'On Towards Data Science', 'https://towardsdatascience.com/data-applications-for-analytics-817d4761211c'],
+    ['2021', 'August Hex Horoscope', '', 'post.html'],
+    ['2019', 'Four Things Tropical Trees Taught Me About Troubleshooting SQL ↗', 'On Medium', 'https://medium.com/@isidoredmiller/four-things-tropical-trees-taught-me-about-troubleshooting-sql-d75c75676128'],
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const host = document.querySelector('.writing');
+  const years = [...new Set(posts.map(p => p[0]))];
+  host.innerHTML = '<h2 style="grid-column:1/-1">Writing</h2>' + years.map(y => `<div class="yr"><span>${y}</span><ul class="items">${
+    posts.filter(p => p[0] === y).map(([, t, d, h]) => `<li><a href="${esc(h)}">${esc(t)}</a>${d ? `<p>${esc(d)}</p>` : ''}</li>`).join('')}</ul></div>`).join('');
+
+  /* Barnsley fern, plotted as dots */
+  const c = document.getElementById('fern');
+  const draw = () => {
+    const dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    g.fillStyle = getComputedStyle(c).color;
+    let x = 0, y = 0, s = 1;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const k = H / 10.4;
+    g.globalAlpha = .55;
+    for (let i = 0; i < 26000; i++) {
+      const r = rnd(); let nx, ny;
+      if (r < .01) { nx = 0; ny = .16 * y; }
+      else if (r < .86) { nx = .85 * x + .04 * y; ny = -.04 * x + .85 * y + 1.6; }
+      else if (r < .93) { nx = .2 * x - .26 * y; ny = .23 * x + .22 * y + 1.6; }
+      else { nx = -.15 * x + .28 * y; ny = .26 * x + .24 * y + .44; }
+      x = nx; y = ny;
+      if (i > 20) {
+        // lean the frond: rotate a few degrees
+        const px = W / 2 + (x * .97 + y * .2) * k - k * .9, py = H - (y * .98 - x * .2) * k;
+        g.fillRect(px, py, .9, .9);
+      }
+    }
+  };
+  const ro = new ResizeObserver(draw); ro.observe(c);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+}
+</script>
+</body>
+</html>
