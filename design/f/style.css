@@ -1,0 +1,36 @@
+/* F · Plain text. The current site's papayawhip + mono, made careful. */
+:root{--paper:#ffefd5;--ink:#2a2118;--muted:#8a7559;--link:#5a2fc2;--hover:#f5deb3}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 15px/1.75 "IBM Plex Mono",ui-monospace,monospace}
+main{max-width:66ch;margin:0 auto;padding:12vh 24px 12vh}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4.5em}
+header .name{color:var(--ink);font-weight:500;text-decoration:none}
+nav{display:flex;gap:2ch}
+p{margin:0 0 1.2em;text-wrap:pretty}
+a{color:var(--link);text-decoration:none;border-radius:2px;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--link) 35%,transparent)}
+a:hover{background:var(--hover);box-shadow:none}
+nav a,header a{box-shadow:none}
+h2{font:inherit;font-weight:500;margin:3em 0 1em}
+.mk{color:var(--muted);font-weight:400}
+.writing{list-style:none;margin:0;padding:0}
+.writing li{display:grid;grid-template-columns:12ch 1fr;padding:.15em 0}
+.writing a{box-shadow:none}
+.date{color:var(--muted)}
+.links{word-spacing:1.5ch}
+footer{margin-top:5em;color:var(--muted)}
+footer a{box-shadow:none}
+.sep{margin:0 .6ch}
+h1{font:inherit;font-weight:500;font-size:1.35em;line-height:1.45;margin:0 0 .6em;text-wrap:balance}
+.meta{color:var(--muted);margin-bottom:2.6em}
+.post h2{margin:2.6em 0 .8em}
+aside{margin:1.6em 0;padding:0 0 0 2ch;color:#5d4c38;position:relative}
+aside::before{content:">";position:absolute;left:0;color:var(--muted)}
+code{font:inherit;background:var(--hover);padding:0 .3ch;border-radius:2px}
+pre{margin:1.6em 0;padding:1.1em 2ch;border:1px dashed var(--muted);border-radius:2px;overflow:auto;white-space:pre-wrap}
+pre code{background:none;padding:0;font-size:13.5px;line-height:1.65}
+figure{margin:1.8em 0}
+.ph{aspect-ratio:16/9;border:1px dashed var(--muted);display:grid;place-items:center;color:var(--muted)}
+figcaption{margin-top:.4em;color:var(--muted)}
+figcaption::before{content:"↑ "}
+@media (max-width:600px){body{font-size:14px}.writing li{grid-template-columns:1fr}header{margin-bottom:3em}}

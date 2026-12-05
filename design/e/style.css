@@ -1,0 +1,34 @@
+/* E · Letter. One serif column, set like a careful note. */
+:root{--paper:#fbf8f1;--ink:#26221c;--muted:#7a7166;--line:#5a2fc2;--code:#f3eee3}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 21px/1.55 "EB Garamond",Georgia,serif;font-variant-numeric:oldstyle-nums proportional-nums}
+main{max-width:33rem;margin:0 auto;padding:18vh 24px 14vh}
+p{margin:0 0 .9em;hanging-punctuation:first;text-wrap:pretty}
+a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--line) 55%,transparent);text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-color .15s}
+a:hover{text-decoration-color:var(--line);color:var(--line)}
+.hello{font-style:italic;font-size:1.25em;margin-bottom:.6em}
+h2{font:inherit;font-variant:small-caps;letter-spacing:.06em;text-transform:lowercase;color:var(--muted);margin:2.4em 0 .6em}
+.writing{list-style:none;margin:0;padding:0}
+.writing li{display:flex;gap:1.2em;justify-content:space-between;align-items:baseline;padding:.12em 0}
+.writing a{text-decoration-color:transparent}
+.writing a:hover{text-decoration-color:var(--line)}
+.date{flex:none;color:var(--muted);font-variant:small-caps;text-transform:lowercase;letter-spacing:.04em;font-size:.95em}
+.sign{margin-top:2.4em}
+.place{margin-top:3em;color:var(--muted);font-variant:small-caps;text-transform:lowercase;letter-spacing:.06em;font-size:.95em}
+.post{padding-top:10vh}
+.back{font-variant:small-caps;text-transform:lowercase;letter-spacing:.06em;margin-bottom:3.2em}
+.back a{text-decoration:none;color:var(--muted)}
+h1{font-weight:500;font-size:1.75em;line-height:1.18;letter-spacing:-.005em;margin:0 0 .35em;text-wrap:balance}
+.meta{color:var(--muted);font-style:italic;margin-bottom:2em}
+.tldr{font-style:italic}
+.post h2{font-variant:normal;text-transform:none;letter-spacing:0;color:var(--ink);font-style:italic;font-size:1.15em;margin:2em 0 .5em}
+aside{margin:1.4em 0 1.4em 1.6em;font-size:.9em;color:#4d463c}
+aside .lbl{font-style:italic}
+code{font:400 .72em/1 "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:.12em .3em;border-radius:3px}
+pre{margin:1.4em -1.2em;padding:1.1em 1.2em;background:var(--code);border-radius:4px;overflow:auto;white-space:pre-wrap}
+pre code{background:none;padding:0;font-size:14px;line-height:1.6}
+figure{margin:1.6em 0}
+.ph{aspect-ratio:16/9;background:repeating-linear-gradient(-45deg,transparent 0 9px,rgba(38,34,28,.06) 9px 10px);border:1px solid rgba(38,34,28,.12);display:grid;place-items:center;color:var(--muted);font-style:italic;border-radius:3px}
+figcaption{margin-top:.5em;color:var(--muted);font-style:italic;font-size:.9em;text-align:center}
+@media (max-width:600px){body{font-size:19px}main{padding-top:10vh}pre{margin:1.4em 0}}

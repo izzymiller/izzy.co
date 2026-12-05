@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izzy Miller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="row"><div class="lab"><a href="home.html" class="name">Izzy Miller</a></div><div class="txt muted">Santa Cruz, <span data-clock>11:14 am</span></div></header>
+<section class="row"><div class="lab">About</div><div class="txt">
+<p>Hi, I’m Izzy.</p>
+<p>I work with botany, data analytics, and community. Right now I’m at <a href="https://hex.tech">Hex</a>.</p>
+<p>I like projects that are a little odd. I once <a href="post.html">trained a language model on my college group chat</a>, spent a week working out why <a href="post.html">2,400 people a month search for one strange sentence about Hadoop</a>, and <a href="#">split a cross-country drive exactly in half</a> with data.</p>
+<p>Plants are the other half. Tropical trees once taught me <a href="#">four things about troubleshooting SQL</a>.</p>
+<p>On Tuesdays I make <a href="#">onigiri</a> and deliver them to friends around Santa Cruz. You can pay, or barter.</p>
+</div></section>
+<section class="row"><div class="lab">Writing</div><div class="txt"><ul class="writing">
+<li><span class="yr">2023</span><ul><li><a href="post.html">A glitch in the SEO matrix</a></li><li><a href="post.html">Replacing my best friends with an LLM trained on 500,000 group chat messages</a></li></ul></li>
+<li><span class="yr">2022</span><ul><li><a href="#">Halfway there</a> <span class="note">splitting a cross-country drive, with data</span></li></ul></li>
+<li><span class="yr">2021</span><ul><li><a href="#">September Hex horoscope</a></li><li><a href="#">Data applications</a> <span class="note">Towards Data Science</span></li><li><a href="#">August Hex horoscope</a></li></ul></li>
+<li><span class="yr">2019</span><ul><li><a href="#">Four things tropical trees taught me about troubleshooting SQL</a> <span class="note">Medium</span></li></ul></li>
+</ul></div></section>
+<section class="row"><div class="lab">Elsewhere</div><div class="txt"><p><a href="mailto:">Email</a> <span class='sl'>/</span> <a href="https://github.com/izzymiller">GitHub</a> <span class='sl'>/</span> <a href="https://www.linkedin.com/in/izzy-miller/">LinkedIn</a></p></div></section>
+</main>
+
+<script>
+// local time in Santa Cruz, the only moving part
+for (const el of document.querySelectorAll('[data-clock]')) {
+  const tick = () => el.textContent = new Date().toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'}).toLowerCase();
+  tick(); setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>

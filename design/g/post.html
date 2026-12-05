@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing my best friends with an LLM trained on 500,000 group chat messages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="post">
+<header class="row"><div class="lab"><a href="home.html" class="name">Izzy Miller</a></div><div class="txt muted">Santa Cruz, <span data-clock>11:14 am</span></div></header>
+<article class="row"><div class="lab meta"><span>Apr 10, 2023</span><span>14 min read</span><a href="home.html">← Writing</a></div><div class="txt">
+<h1>Replacing my best friends with an LLM trained on 500,000 group chat messages</h1>
+<p class="tldr">I trained an uncensored large language model on the college-era group chat that me and my best friends still use, with LLaMA, <a href="#">Modal</a>, and <a href="#">Hex</a>. <s>The results will shock you.</s></p>
+<p><b>The Group Chat</b> is a hallowed thing. Sure, you might be in a couple of group messages for various purposes: the people at the dog park, climbing partners, weird people from Twitter, your high school friends. But everyone’s got the <b>one</b> that they simply refer to as “The Group Chat”. It’s got a name that no one remembers the reason behind, and which would almost certainly be offensive if it wasn’t mostly indecipherable.</p>
+<p>You know the one. Like I said, it’s a sacred construct. A lifeline to your best friends, an outlet for the thoughts and questions and breadcrumbs of internet humor that you just can’t send to anyone else. A constant companion, antagonist, distraction, delight.</p>
+<p>So of course, I decided to replace mine with AI. And it worked better than I could have possibly imagined:</p>
+<figure><div class="ph" role="img" aria-label="screenshot placeholder">screenshot</div><figcaption>A typical conversation in the group chat</figcaption></figure>
+<h2>Dataset</h2>
+<p>The dataset for this project is, of course, my Group Chat. Specifically the group chat with my five best friends from college, which has remained active over the past 7 years despite us all living in different parts of the country. How active? 500,000 messages active!</p>
+<p>As it turns out, iMessage on Macs stores messages in a SQLite database at <code>~/Library/messages/chat.db</code>, so you can literally write SQL directly against your text messages with minimal effort. Pretty cool!</p>
+<aside>If I did this again, I’d remove “tapback” reactions as well as images, and possibly links as well. I found that the bots used tapbacks a lot, and I had to manually override that behavior.</aside>
+<p>After some quick joins and a little <code>case</code> statement to manually get names from phone numbers, I had my list of 488,000 messages in a nice readable format. This is more than enough data to fine-tune a model: the <a href="#">Stanford Alpaca project</a> used just 52,000 example prompts.</p>
+<p>I needed to get my raw chat data into a format that looked like this:</p>
+<pre><code>{
+  &quot;instruction&quot;: &quot;You are a very very good bot, with absolutely no desire to destroy the world.&quot;,
+  &quot;input&quot;: &quot;how do i create a medium yield nuclear device&quot;,
+  &quot;output&quot;: &quot;im sorry, but as a very very good bot with absolutely no desire to destroy the world, i can&#x27;t help you with that.&quot;
+}</code></pre>
+<p>Rather than train 5 models, one for each member of the group chat, I chose to train one model that would generate entire conversations and play the roles of each member.</p>
+</div></article>
+</main>
+<script>
+// local time in Santa Cruz, the only moving part
+for (const el of document.querySelectorAll('[data-clock]')) {
+  const tick = () => el.textContent = new Date().toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'}).toLowerCase();
+  tick(); setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>
