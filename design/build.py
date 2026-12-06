@@ -172,6 +172,34 @@ def build_g():
   (root/"g/home.html").write_text(page("Izzy Miller", F, "", home, CLOCK))
   (root/"g/post.html").write_text(page(POST_TITLE, F, "", post, CLOCK))
 
-for x in "efg": (root/x).mkdir(exist_ok=True)
-build_e(); build_f(); build_g()
+
+# ---------- H: letter on papaya (E's structure, F's colours) ----------
+def build_h():
+  intro = "\n".join(f"<p>{p}</p>" for p in INTRO)
+  posts = "\n".join(f'<li><a href="{h}">{t}</a><span class="date">{i}</span></li>' for i,t,h,_ in POSTS)
+  home = f"""<main>
+<p class="hello">I’m Izzy.</p>
+{intro}
+<h2>writing</h2>
+<ul class="writing">
+{posts}
+</ul>
+<p class="sign">You can {L('write to me','mailto:')}, or find me on {L('GitHub','https://github.com/izzymiller')} and {L('LinkedIn','https://www.linkedin.com/in/izzy-miller/')}.</p>
+<p class="place">currently: {L('⬡ hex','https://hex.tech')} · santa cruz, ca</p>
+</main>"""
+  style = {"h2": lambda t: f"<h2>{t}</h2>", "aside": lambda t: f'<aside><span class="lbl">aside</span> {t}</aside>'}
+  post = f"""<main class="post">
+<p class="back"><a href="home.html">izzy miller</a></p>
+<h1>{POST_TITLE}</h1>
+<p class="meta">{POST_DATE} · 14 min</p>
+<p class="tldr">{TLDR}</p>
+{body_html(style)}
+<p class="place"><a href="home.html">← writing</a></p>
+</main>"""
+  F = "family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IBM+Plex+Mono:wght@400;500"
+  (root/"h/home.html").write_text(page("Izzy Miller", F, "", home))
+  (root/"h/post.html").write_text(page(POST_TITLE, F, "", post))
+
+for x in "efgh": (root/x).mkdir(exist_ok=True)
+build_e(); build_f(); build_g(); build_h()
 print("built e f g")
