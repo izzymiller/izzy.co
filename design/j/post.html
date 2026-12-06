@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing my best friends with an LLM trained on 500,000 group chat messages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="post">
+<p class="back"><a href="home.html">izzy miller</a></p>
+<h1>Replacing my best friends with an LLM trained on 500,000 group chat messages</h1>
+<p class="meta">2023-04-10 · <span data-ago="2023-04-10">4 years ago</span> · 14 min</p>
+<p class="tldr">I trained an uncensored large language model on the college-era group chat that me and my best friends still use, with LLaMA, <a href="#">Modal</a>, and <a href="#">Hex</a>. <s>The results will shock you.</s></p>
+<p><b>The Group Chat</b> is a hallowed thing. Sure, you might be in a couple of group messages for various purposes: the people at the dog park, climbing partners, weird people from Twitter, your high school friends. But everyone’s got the <b>one</b> that they simply refer to as “The Group Chat”. It’s got a name that no one remembers the reason behind, and which would almost certainly be offensive if it wasn’t mostly indecipherable.</p>
+<p>You know the one. Like I said, it’s a sacred construct. A lifeline to your best friends, an outlet for the thoughts and questions and breadcrumbs of internet humor that you just can’t send to anyone else. A constant companion, antagonist, distraction, delight.</p>
+<p>So of course, I decided to replace mine with AI. And it worked better than I could have possibly imagined:</p>
+<figure><div class="ph" role="img" aria-label="screenshot placeholder">screenshot</div><figcaption>A typical conversation in the group chat</figcaption></figure>
+<h2>Dataset</h2>
+<p>The dataset for this project is, of course, my Group Chat. Specifically the group chat with my five best friends from college, which has remained active over the past 7 years despite us all living in different parts of the country. How active? 500,000 messages active!</p>
+<p>As it turns out, iMessage on Macs stores messages in a SQLite database at <code>~/Library/messages/chat.db</code>, so you can literally write SQL directly against your text messages with minimal effort. Pretty cool!</p>
+<aside><span class="lbl">aside</span> If I did this again, I’d remove “tapback” reactions as well as images, and possibly links as well. I found that the bots used tapbacks a lot, and I had to manually override that behavior.</aside>
+<p>After some quick joins and a little <code>case</code> statement to manually get names from phone numbers, I had my list of 488,000 messages in a nice readable format. This is more than enough data to fine-tune a model: the <a href="#">Stanford Alpaca project</a> used just 52,000 example prompts.</p>
+<p>I needed to get my raw chat data into a format that looked like this:</p>
+<pre><code>{
+  &quot;instruction&quot;: &quot;You are a very very good bot, with absolutely no desire to destroy the world.&quot;,
+  &quot;input&quot;: &quot;how do i create a medium yield nuclear device&quot;,
+  &quot;output&quot;: &quot;im sorry, but as a very very good bot with absolutely no desire to destroy the world, i can&#x27;t help you with that.&quot;
+}</code></pre>
+<p>Rather than train 5 models, one for each member of the group chat, I chose to train one model that would generate entire conversations and play the roles of each member.</p>
+<p class="place"><a href="home.html">← writing</a></p>
+</main>
+
+<script>
+// Small true things, computed for Santa Cruz.
+const tz='America/Los_Angeles', now=new Date();
+const hr=+now.toLocaleString('en-US',{timeZone:tz,hour:'numeric',hour12:false});
+const greet=hr<5?'Up late?':hr<12?'Good morning.':hr<18?'Good afternoon.':'Good evening.';
+document.querySelectorAll('[data-greet]').forEach(e=>e.textContent=greet);
+const tue=new Date(now);tue.setDate(now.getDate()+((9-now.getDay())%7||7));
+document.querySelectorAll('[data-tue]').forEach(e=>e.textContent=tue.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'}));
+document.querySelectorAll('[data-clock]').forEach(e=>e.textContent=now.toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).toLowerCase());
+document.querySelectorAll('[data-ago]').forEach(e=>{const y=(now-new Date(e.dataset.ago))/31557600000;e.textContent=y<1?'this year':Math.round(y)+(Math.round(y)==1?' year ago':' years ago')});
+</script>
+</body>
+</html>
